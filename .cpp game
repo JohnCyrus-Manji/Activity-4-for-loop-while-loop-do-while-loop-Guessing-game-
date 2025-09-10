@@ -1,0 +1,47 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+int main() {
+    srand(time(0));
+
+    cout << "Get ready! Starting the game in:\n";
+    for (int i = 3; i >= 1; i--) {
+        cout << i << "... ";
+    }
+    cout << "\n\n";
+
+    cout << "Here are numbers between 1-20 (incase that you don't know them):\n";
+    int j = 1;
+    while (j <= 20) {
+        cout << j << " ";
+        j++;
+    }
+    cout << "\n\n";
+
+    int secret = (rand() % 20) + 1;
+    int guess;
+    int attempts = 0;
+
+    cout << "Watashi no suisoku gēmu e yōkoso (welcome to my guessing game)\n";
+    cout << "I have chosen a number between 1 and 20.\n";
+    cout << "Can you guess it?\n";
+
+    do {
+        cout << "Enter your guess: ";
+        cin >> guess;
+        attempts++;
+
+        if (guess < secret) {
+            cout << "Cold. Guess again.\n";
+        } else if (guess > secret) {
+            cout << "Hot. Guess again.\n";
+        }
+    } while (guess != secret);
+
+    cout << "Not bad. Congratulations. "
+         << attempts << " attempts!\n";
+
+    return 0;
+}
